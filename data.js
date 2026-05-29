@@ -1,0 +1,1 @@
+window.MANDARIN_DATA = {"words": [{"chinese": "你好", "pinyin": "nǐ hǎo", "swedish": "hej", "category": "Hälsningar"}], "sentences": [{"chinese": "厕所在哪里？", "pinyin": "cèsuǒ zài nǎlǐ?", "swedish": "Var är toaletten?", "category": "Grundord"}], "categories": ["Grundord", "Hälsningar"]};

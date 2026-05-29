@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#183b63">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Resemandarin">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Resemandarin</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Resemandarin</h1><p>Installerbar offlineapp med flashcards, quiz, meningar och uttal.</p></header>
+<nav class="tabs">
+<button class="tab active" data-panel="cards">Kort</button>
+<button class="tab" data-panel="quiz">Quiz</button>
+<button class="tab" data-panel="sentences">Meningar</button>
+<button class="tab" data-panel="pronunciation">Uttal</button>
+<button class="tab" data-panel="stats">Statistik</button>
+</nav>
+<section class="installBox">
+<button id="installBtn" class="primary">Installera app</button>
+<p>iPhone/iPad: öppna i Safari → Dela → Lägg till på hemskärmen. Android/Chrome: välj Installera app.</p>
+</section>
+<section class="controls">
+<label>Kategori<select id="category"></select></label>
+<label>Träning<select id="trainingMode">
+<option value="random">Slumpat</option>
+<option value="due">Spaced repetition</option>
+<option value="favorites">Favoriter</option>
+<option value="wrong">Träna fel svar igen</option>
+</select></label>
+<label>Ljud<select id="rate">
+<option value="0.78">Standard</option>
+<option value="0.52">Långsamt</option>
+</select></label>
+<button id="shuffle">Blanda om</button>
+</section>
+<main>
+<section id="cards" class="panel active">
+<div id="cardProgress" class="progress"></div>
+<article class="card"><button id="cardFav" class="fav">☆</button><div id="cardChinese" class="hanzi"></div><div id="cardPinyin" class="pinyin"></div><button id="cardSpeak" class="speak">🔊 Lyssna</button><div id="cardAnswer" class="answer hidden"></div></article>
+<div class="actions three"><button id="showCard">Visa svar</button><button id="cardWrong">Svårt</button><button id="cardRight">Kan</button></div>
+</section>
+<section id="quiz" class="panel">
+<div id="quizProgress" class="progress"></div>
+<article class="card"><button id="quizFav" class="fav">☆</button><div id="quizChinese" class="hanzi"></div><div id="quizPinyin" class="pinyin"></div><button id="quizSpeak" class="speak">🔊 Lyssna</button></article>
+<div id="options" class="options"></div><div id="feedback" class="feedback"></div>
+</section>
+<section id="sentences" class="panel">
+<div id="sentenceProgress" class="progress"></div>
+<article class="card"><button id="sentenceFav" class="fav">☆</button><div id="sentenceChinese" class="hanzi"></div><div id="sentencePinyin" class="pinyin"></div><button id="sentenceSpeak" class="speak">🔊 Lyssna</button><a id="sentenceLink" class="linkButton" target="_blank" rel="noopener">Extern ljudsökning</a><div id="sentenceAnswer" class="answer hidden"></div></article>
+<div class="actions three"><button id="showSentence">Visa svar</button><button id="sentenceWrong">Svår</button><button id="sentenceRight">Kan</button></div>
+</section>
+<section id="pronunciation" class="panel">
+<article class="card"><button id="pronFav" class="fav">☆</button><h2>Uttalsträning</h2><p>Välj standard eller långsamt ljudläge. Tryck 🔊 och härma.</p><div id="pronChinese" class="hanzi"></div><div id="pronPinyin" class="pinyin"></div><div id="pronSwedish" class="answer"></div><button id="pronSpeak" class="speak">🔊 Lyssna</button></article>
+<div class="actions three"><button id="pronWrong">Svårt</button><button id="pronRight">Kan</button><button id="nextPron">Nästa</button></div>
+</section>
+<section id="stats" class="panel">
+<article class="card"><h2>Statistik</h2><div id="statsSummary"></div><div class="actions"><button id="exportStats">Exportera</button><button id="resetStats">Nollställ</button></div></article>
+<article class="card"><h2>Offline</h2><p id="offlineStatus"></p><p class="small">Appfilerna cachelagras offline. Ljud offline använder enhetens installerade kinesiska text-to-speech-röst. Externa ljudlänkar kräver internet.</p></article>
+</section>
+</main>
+<footer>Installera på hemskärmen för bästa mobilupplevelse.</footer>
+<script src="data.js"></script><script src="app.js"></script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js"));}</script>
+</body></html>
