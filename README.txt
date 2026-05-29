@@ -1,18 +1,12 @@
-Resemandarin PWA v3
+Resemandarin v4 FULL DATA FIX
 
-Öppna index.html i Chrome/Safari.
+Denna version ska visa över 400 ord och ca 70 meningar under Info-fliken.
 
-Nytt:
-- Installerbar som PWA/app.
-- Offline-cache för appens filer.
-- Ljud via enhetens installerade kinesiska text-to-speech, även offline om rösten finns installerad.
-- Standardläge och långsamt ljudläge.
-- Spaced repetition.
-- Träna fel svar igen.
-- Favoriter.
-- Statistik.
-- Kategorier + Alla-läge.
-- Mobiloptimerad layout.
+Viktigt vid uppdatering på GitHub Pages:
+1. Ladda upp ALLA filer i denna mapp, särskilt data.js.
+2. Vänta 1-2 minuter.
+3. På iPhone: ta bort gammal hemskärmsapp och öppna länken i Safari igen.
+4. Om gammal version ligger kvar: Inställningar > Safari > Avancerat > Webbplatsdata > ta bort data för github.io.
 
-Viktigt:
-För bästa PWA-installation behöver filerna normalt ligga på en webbserver/HTTPS. Lokalt fungerar appen i webbläsaren, men installation/offline-cache kan begränsas av webbläsaren.
+Ljudhastighet:
+Standard = 0.8, Långsamt = 0.35. Vissa iOS-röster kan ändå begränsa skillnaden.
